@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nguyen Viet Long — POD Order Processing &amp; Custom Design Automation</title>
+<meta name="description" content="Portfolio: xu ly don hang custom POD, thiet ke ca nhan hoa (Etsy/ornament) va tu dong hoa quy trinh san xuat voi Illustrator/Photoshop." />
+<style>
+  :root {
+    --bg: #0b0b10;
+    --bg-alt: #141219;
+    --ink: #f6f3ee;
+    --muted: #b9b4ab;
+    --accent: #d9a441;
+    --accent-2: #c6443f;
+    --line: rgba(255,255,255,0.08);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.5;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  header.hero {
+    padding: 120px 0 90px;
+    background: radial-gradient(120% 160% at 50% 0%, #1a151c 0%, #0b0b10 65%);
+    border-bottom: 1px solid var(--line);
+    text-align: center;
+  }
+  .eyebrow {
+    font-size: 13px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 18px;
+  }
+  h1 {
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .role {
+    margin-top: 16px;
+    font-size: clamp(16px, 2.4vw, 22px);
+    color: var(--muted);
+  }
+  .hero-actions {
+    margin-top: 36px;
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 15px;
+  }
+  .btn.primary {
+    background: var(--accent);
+    color: #1a1308;
+  }
+  .btn.primary:hover { text-decoration: none; filter: brightness(1.08); }
+  .btn.ghost {
+    border: 1px solid var(--line);
+    color: var(--ink);
+  }
+  .btn.ghost:hover { text-decoration: none; border-color: var(--accent); }
+
+  section { padding: 80px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: none; }
+  h2 {
+    font-size: clamp(24px, 3.2vw, 32px);
+    font-weight: 700;
+    margin-bottom: 36px;
+    letter-spacing: -0.01em;
+  }
+  h2 .accent { color: var(--accent); }
+
+  .lede {
+    max-width: 720px;
+    color: var(--muted);
+    font-size: 17px;
+    margin-bottom: 8px;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .skill-card {
+    background: var(--bg-alt);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px;
+  }
+  .skill-card h3 {
+    font-size: 15px;
+    color: var(--accent);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .skill-card p { color: var(--muted); font-size: 15px; }
+
+  .stats-row {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+  }
+  .stat {
+    background: var(--bg-alt);
+    border: 1px solid rgba(217,164,65,0.35);
+    border-radius: 16px;
+    padding: 28px 32px;
+    flex: 1 1 220px;
+    text-align: center;
+  }
+  .stat .num {
+    font-size: 44px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+  }
+  .stat .label { color: var(--muted); font-size: 14px; margin-top: 6px; }
+
+  .case-step {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    margin-bottom: 64px;
+  }
+  .case-step:nth-child(even) .case-media { order: 2; }
+  .case-step img {
+    width: 100%;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    display: block;
+  }
+  .case-text .step-no {
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .case-text h3 { font-size: 22px; margin-bottom: 12px; }
+  .case-text p { color: var(--muted); font-size: 16px; }
+
+  .video-embed {
+    margin-top: 16px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+  }
+  .video-embed video { width: 100%; display: block; background: #000; }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .project-card {
+    background: var(--bg-alt);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 26px;
+  }
+  .project-card h3 { font-size: 18px; margin-bottom: 8px; }
+  .project-card .tag {
+    display: inline-block;
+    font-size: 12px;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3px 12px;
+    margin-bottom: 12px;
+  }
+  .project-card p { color: var(--muted); font-size: 15px; }
+
+  footer {
+    padding: 70px 0 60px;
+    text-align: center;
+  }
+  footer h2 { margin-bottom: 14px; }
+  footer p { color: var(--muted); margin-bottom: 28px; }
+  .contact-links {
+    display: flex;
+    gap: 28px;
+    justify-content: center;
+    flex-wrap: wrap;
+    font-size: 15px;
+  }
+
+  @media (max-width: 760px) {
+    .case-step, .case-step:nth-child(even) .case-media {
+      grid-template-columns: 1fr;
+      order: initial;
+    }
+    .case-step { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Portfolio</div>
+    <h1>Nguyen Viet Long</h1>
+    <div class="role">POD Order Processing &middot; Custom Design Automation</div>
+    <div class="hero-actions">
+      <a class="btn primary" href="#case-study">Xem quy trình xử lý đơn</a>
+      <a class="btn ghost" href="assets/Nguyen-Viet-Long-CV.pdf">Tải CV (PDF)</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <h2>Giới thiệu</h2>
+    <p class="lede">
+      Mình có kinh nghiệm thực tế xử lý và cá nhân hóa đơn hàng Print-on-Demand (POD) bằng
+      Adobe Photoshop/Illustrator — từ đơn ornament khắc tên, đến các sản phẩm quà tặng cá nhân hóa
+      khác. Bên cạnh xử lý đơn theo yêu cầu khách, mình còn trực tiếp nghiên cứu phát triển sản phẩm
+      POD mới, đánh giá tính khả thi và xây dựng quy trình sản xuất. Mình cũng tự xây dựng công cụ
+      tự động hóa (C#, Illustrator automation) để xử lý hàng loạt đơn nhanh và chính xác hơn.
+    </p>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Kỹ năng</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>Design Tools</h3>
+        <p>Adobe Photoshop, Adobe Illustrator, xử lý ảnh &amp; dàn trang in</p>
+      </div>
+      <div class="skill-card">
+        <h3>Order &amp; Workflow</h3>
+        <p>Custom/personalize đơn POD, kiểm tra thông tin khách, quản lý tiến độ &amp; chất lượng</p>
+      </div>
+      <div class="skill-card">
+        <h3>Automation</h3>
+        <p>C#, Illustrator COM/VBScript automation, xử lý hàng loạt bằng Variable Data Merge</p>
+      </div>
+      <div class="skill-card">
+        <h3>Khác</h3>
+        <p>Git, AI-assisted design tools, tiếng Anh VSTEP B1</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="case-study">
+  <div class="wrap">
+    <h2>Case study: Quy trình xử lý đơn ornament cá nhân hóa</h2>
+    <p class="lede" style="margin-bottom:40px;">
+      Một pipeline thực tế mình xây dựng tại Merchize Factory để xử lý hàng loạt đơn
+      Etsy-style ornament (ví dụ: charm gia đình/thú cưng khắc tên) — từ nhận đơn thô đến
+      file sẵn sàng in &amp; cắt.
+    </p>
+
+    <div class="stats-row">
+      <div class="stat">
+        <div class="num">-50%</div>
+        <div class="label">thời gian thiết kế thủ công / đơn</div>
+      </div>
+      <div class="stat">
+        <div class="num">100s</div>
+        <div class="label">đơn cá nhân hóa xử lý mỗi batch</div>
+      </div>
+    </div>
+
+    <div class="case-step">
+      <div class="case-media">
+        <img src="assets/ornament-1.jpg" alt="File thiết kế ornament cá nhân hóa trong Illustrator" loading="lazy" />
+      </div>
+      <div class="case-text">
+        <div class="step-no">Bước 01</div>
+        <h3>Nhận &amp; tách đơn theo loại charm</h3>
+        <p>
+          Đơn hàng thô được tách theo từng loại charm (Mom/Dad/con/thú cưng...), chuẩn hóa tên
+          và xác nhận lại các trường hợp sai/thiếu thông tin trước khi đưa vào sản xuất.
+        </p>
+      </div>
+    </div>
+
+    <div class="case-step">
+      <div class="case-media">
+        <img src="assets/ornament-2.jpg" alt="File thiết kế ornament cá nhân hóa khác trong Illustrator" loading="lazy" />
+      </div>
+      <div class="case-text">
+        <div class="step-no">Bước 02</div>
+        <h3>Tự động sinh thiết kế cá nhân hóa</h3>
+        <p>
+          Mỗi tên/đơn được tự động hợp nhất vào template thiết kế trong Illustrator bằng
+          Variable Data Merge, cho ra hàng loạt file thiết kế riêng cho từng khách hàng.
+        </p>
+      </div>
+    </div>
+
+    <div class="case-step">
+      <div class="case-media">
+        <img src="assets/sheet-print.jpg" alt="Sheet thiết kế gộp nhiều đơn ornament để in hàng loạt" loading="lazy" />
+      </div>
+      <div class="case-text">
+        <div class="step-no">Bước 03</div>
+        <h3>Gộp đúng thứ tự đơn hàng</h3>
+        <p>
+          Các file thiết kế thành phần được gộp lại đúng thứ tự đơn gốc thành một file sản xuất
+          hàng loạt, đảm bảo không lẫn đơn khi in số lượng lớn.
+        </p>
+      </div>
+    </div>
+
+    <div class="case-step">
+      <div class="case-media">
+        <img src="assets/sheet-cut.jpg" alt="File outline Print and Cut sẵn sàng sản xuất" loading="lazy" />
+      </div>
+      <div class="case-text">
+        <div class="step-no">Bước 04</div>
+        <h3>Xuất file Print &amp; Cut</h3>
+        <p>
+          Từ sheet thiết kế, xuất thêm file đường cắt (cut outline) tương ứng — sẵn sàng đưa
+          vào máy in &amp; máy cắt để ra thành phẩm.
+        </p>
+      </div>
+    </div>
+
+    <div class="video-embed">
+      <video controls preload="metadata">
+        <source src="assets/portfolio-demo.mp4" type="video/mp4" />
+        Trình duyệt của bạn không hỗ trợ video.
+      </video>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Dự án khác</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <span class="tag">C# · WPF · Illustrator COM API</span>
+        <h3>AiDesignTool</h3>
+        <p>
+          Công cụ tự động hóa xử lý hàng loạt file thiết kế trong Adobe Illustrator: căn chỉnh
+          đối tượng, chuyển đổi color profile, xuất file hàng loạt — giảm 70% thao tác thủ công.
+        </p>
+      </div>
+      <div class="project-card">
+        <span class="tag">C# · WPF · MVVM</span>
+        <h3>Walk in Home</h3>
+        <p>
+          Ứng dụng desktop quản lý khu dân cư, xây dựng UI/logic bằng C#, WPF, XAML theo kiến
+          trúc MVVM.
+        </p>
+      </div>
+      <div class="project-card">
+        <span class="tag">Matlab</span>
+        <h3>TOF System Simulation</h3>
+        <p>
+          Nghiên cứu hệ thống đo khoảng cách Time-of-Flight kết hợp Compressive Sensing, mô
+          phỏng và đánh giá hiệu năng trên nhiều loại ADC.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <h2>Hợp tác / liên hệ</h2>
+    <p>Sẵn sàng nhận xử lý đơn custom POD, thiết kế cá nhân hóa, hoặc hợp tác dài hạn.</p>
+    <div class="contact-links">
+      <a href="mailto:nguyenvietlong1201@gmail.com">nguyenvietlong1201@gmail.com</a>
+      <a href="https://github.com/long19020571" target="_blank" rel="noopener">github.com/long19020571</a>
+      <a href="tel:0961128890">0961128890</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -188,6 +188,13 @@
     margin-bottom: 12px;
   }
   .project-card p { color: var(--muted); font-size: 15px; }
+  .project-card ul {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 10px 0 0;
+    padding-left: 18px;
+  }
+  .project-card ul li { margin-bottom: 4px; }
 
   footer {
     padding: 70px 0 60px;
@@ -370,13 +377,18 @@
         </p>
       </div>
       <div class="project-card">
-        <span class="tag">C# · WPF · Print &amp; Cut</span>
+        <span class="tag">C# · WPF · Nesting · Native Vectorization</span>
         <h3>DBatch</h3>
         <p>
-          Ứng dụng xử lý hàng loạt file Print &amp; Cut cho sản xuất POD: tự động tách 1 file ảnh
-          nguồn thành lớp in và lớp cắt (silhouette), chuẩn hóa theo DPI/kích thước thật rồi dàn
-          layout cắt chính xác cho từng sản phẩm.
+          Ứng dụng xử lý hàng loạt Print &amp; Cut cho sản xuất POD — tự xây toàn bộ pipeline native,
+          thay thế hoàn toàn Adobe Illustrator automation (không cần cài Illustrator để chạy).
         </p>
+        <ul>
+          <li>Tự động vector hóa lớp cắt từ ảnh nguồn (tích hợp potrace), kèm kiểm tra chất lượng ảnh đầu vào</li>
+          <li>Nesting hình dạng bất kỳ bằng thuật toán di truyền (genetic algorithm + no-fit-polygon) để tối ưu diện tích vật liệu in</li>
+          <li>Chấm điểm độ khớp in/cắt (cut-fit score), cảnh báo tự động khi lệch canh bất thường</li>
+          <li>Tải ảnh thiết kế hàng loạt từ Google Drive, quản lý theo session, theo dõi trạng thái từng ID đơn để truy vết lỗi</li>
+        </ul>
       </div>
     </div>
   </div>

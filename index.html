@@ -193,6 +193,23 @@
     margin-bottom: 8px;
   }
 
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 48px;
+    align-items: center;
+  }
+  .about-photo img {
+    width: 100%;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    display: block;
+  }
+  @media (max-width: 760px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .about-photo { order: -1; max-width: 320px; margin: 0 auto 16px; }
+  }
+
   .skills-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -361,13 +378,18 @@
 <section id="about">
   <div class="wrap">
     <div class="section-head"><span class="index">01</span><h2>Giới thiệu</h2></div>
-    <p class="lede">
-      Mình có kinh nghiệm thực tế xử lý và cá nhân hóa đơn hàng Print-on-Demand (POD) bằng
-      Adobe Photoshop/Illustrator — từ đơn ornament khắc tên, đến các sản phẩm quà tặng cá nhân hóa
-      khác. Bên cạnh xử lý đơn theo yêu cầu khách, mình còn trực tiếp nghiên cứu phát triển sản phẩm
-      POD mới, đánh giá tính khả thi và xây dựng quy trình sản xuất. Mình cũng tự xây dựng công cụ
-      tự động hóa (C#, Illustrator automation) để xử lý hàng loạt đơn nhanh và chính xác hơn.
-    </p>
+    <div class="about-grid">
+      <p class="lede">
+        Mình có kinh nghiệm thực tế xử lý và cá nhân hóa đơn hàng Print-on-Demand (POD) bằng
+        Adobe Photoshop/Illustrator — từ đơn ornament khắc tên, đến các sản phẩm quà tặng cá nhân hóa
+        khác. Bên cạnh xử lý đơn theo yêu cầu khách, mình còn trực tiếp nghiên cứu phát triển sản phẩm
+        POD mới, đánh giá tính khả thi và xây dựng quy trình sản xuất. Mình cũng tự xây dựng công cụ
+        tự động hóa (C#, Illustrator automation) để xử lý hàng loạt đơn nhanh và chính xác hơn.
+      </p>
+      <div class="about-photo">
+        <img src="assets/profile-about.jpg" alt="Nguyen Viet Long tại lễ trao bằng tốt nghiệp Kỹ sư" loading="lazy" />
+      </div>
+    </div>
   </div>
 </section>
 
